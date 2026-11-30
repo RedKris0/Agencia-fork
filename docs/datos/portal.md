@@ -60,3 +60,9 @@ Una ficha es `/carreras/{institución}/{carrera}-{sede}-{código SIES}`. El cód
 - Medir el tiempo de respuesta y el uso de CPU del explorador en el plan gratuito de Cloudflare.
 - Medir el tiempo de compilación con las ~11.364 fichas.
 - Bloques de la ficha para vacantes MC/BEA/PACE y matrícula.
+
+## Prueba del aviso de admisión no centralizada (RF-18)
+
+`tests/accesibilidad/admision-no-centralizada.spec.ts` comprueba en el navegador que las tarjetas de ponderaciones, vacantes y puntaje de corte explican el ingreso directo para una carrera sin admisión centralizada. Verifica la ausencia de cifras falsas, los temas claro y oscuro y el ancho de 360 px con texto al 200 %. Una carrera centralizada sirve como control y debe conservar sus ponderaciones sin el aviso de ingreso directo.
+
+Usa las carreras de `datos/ejemplos/carreras.json`, la misma muestra que publica la CI con `OFERTA_LOCAL=1`; no consulta datos de producción. Se ejecuta dentro de `npm run test:a11y`. Esta descripción documenta la cobertura propuesta, no sustituye el resultado de la ejecución.
