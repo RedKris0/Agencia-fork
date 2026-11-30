@@ -43,3 +43,23 @@ python datos/verificar_oferta_sies.py datos/crudos/Oferta_Academica_2026_SIES_05
 ```
 
 El script toma diez códigos únicos al azar, con semilla fija, entre las variantes de pregrado con al menos un cupo informado, ambas columnas de cupos numéricas y arancel positivo en pesos o UF. La salida `datos/procesados/muestra_oferta_sies_2026.csv` indica la fila exacta del XLSX, el código, la sede, la jornada, ambos semestres, el monto y su moneda original. Se lee el XLSX original sin modificarlo.
+
+## Huella completa de cada original
+
+Antes de procesar una descarga nueva, calcula su SHA-256 sin modificarla:
+
+```sh
+python datos/huella_archivo.py datos/crudos/archivo-oficial.xlsx
+```
+
+La salida JSON contiene el nombre, los bytes y los 64 caracteres de la huella. Copia esos valores en la observación de la fila correspondiente, junto a la URL, fecha y período. No abrevies la huella: una cadena con puntos suspensivos no permite comprobar el original.
+
+Antes de repetir una carga, compara el archivo con la huella registrada:
+
+```sh
+python datos/huella_archivo.py datos/crudos/archivo-oficial.xlsx --esperado HUELLA_SHA256_COMPLETA
+```
+
+Sustituye `HUELLA_SHA256_COMPLETA` por los 64 caracteres del registro. El comando termina con código 0 si coincide, 1 si difiere y 2 si la huella es inválida o no puede leer el archivo. Si falla, no ejecutes el cargador. No descarga archivos, no envía su contenido y no modifica originales ni este registro.
+
+Las descargas históricas sin huella siguen pendientes de comprobar con sus originales. Una descarga nueva no acredita que su contenido sea idéntico al que se usó antes; no se reconstruyen huellas a partir de nombres o fragmentos. Esta herramienta no impone todavía el control dentro de todos los cargadores.
